@@ -63,9 +63,7 @@ for year in range(2007, 2024):
 combined = xr.concat([results[y] for y in range(2007, 2024)], dim="time")
 
 climatology = combined.groupby('time.month').mean("time")
-
 anomalies = combined.groupby('time.month') - climatology
-
 clim_std = combined.groupby('time.month').std("time")
 
 stand_anomalies = xr.apply_ufunc(
